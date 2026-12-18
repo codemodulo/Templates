@@ -6,7 +6,7 @@
   "version": 1,
   "logoUrl": "https://email.cmodo.in/branding/cmodo_Logo.svg",
   "description": "Sets up your domain for cmodo Mail: proves you own it, delivers its mail to cmodo and lets cmodo sign and send as it.",
-  "variableDescription": "token is the ownership code cmodo made for this domain; dkimrsavalue and dkimed25519value are the public halves of the mail signing keys cmodo made for it.",
+  "variableDescription": "token is the ownership code cmodo made for this domain; dkimrsakey and dkimed25519key are the public halves (base64) of the mail signing keys cmodo made for it.",
   "syncPubKeyDomain": "cmodo.in",
   "syncRedirectDomain": "email.cmodo.in",
   "hostRequired": false,
@@ -36,14 +36,14 @@
       "groupId": "dkim-rsa",
       "type": "TXT",
       "host": "cmodo1-rsa._domainkey",
-      "data": "%dkimrsavalue%",
+      "data": "v=DKIM1; k=rsa; h=sha256; p=%dkimrsakey%",
       "ttl": 3600
     },
     {
       "groupId": "dkim-ed25519",
       "type": "TXT",
       "host": "cmodo1-ed25519._domainkey",
-      "data": "%dkimed25519value%",
+      "data": "v=DKIM1; k=ed25519; h=sha256; p=%dkimed25519key%",
       "ttl": 3600
     },
     {
@@ -52,6 +52,7 @@
       "host": "_dmarc",
       "data": "v=DMARC1; p=quarantine; adkim=r; aspf=r",
       "ttl": 3600,
+      "essential": "OnApply",
       "txtConflictMatchingMode": "Prefix",
       "txtConflictMatchingPrefix": "v=DMARC1"
     },
